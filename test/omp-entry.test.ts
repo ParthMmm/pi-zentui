@@ -221,7 +221,7 @@ describe("OMP entry", () => {
 	it("draws the shared Starship footer in a widget and removes it on shutdown", async () => {
 		const { emit, ctx, widget } = await start();
 		const line = plain(widget()?.render(100).join("\n") ?? "");
-		expect(line).toContain("5.0%/200k");
+		expect(line).toContain("5.0% · 10k/200k");
 		expect(line).toContain("$0.000");
 		for (const row of widget()?.render(40) ?? []) expect(visibleWidth(row)).toBeLessThanOrEqual(40);
 		await emit("session_shutdown", ctx);
